@@ -130,6 +130,9 @@ export function monthRange(month: string): { start: string; endExclusive: string
   return { start, endExclusive };
 }
 
+// Rows whose options were saved as text instead of a list would crash rendering.
+const hasOptionList = (r: { options?: unknown }) => Array.isArray(r.options);
+
 // ─── QUESTION FETCHES ─────────────────────────────────────
 
 export async function fetchChapterCounts(subject: string, lang: "en" | "ta"): Promise<ChapterCount[]> {
@@ -219,7 +222,7 @@ export async function fetchQuestionsForCADaily(date: string, lang: "en" | "ta"):
     .eq("lang", lang)
     .order("created_at", { ascending: true });
   if (error) throw error;
-  return (data ?? []).map((r: any) => ({
+  return (data ?? []).filter(hasOptionList).map((r: any) => ({
     id: r.id,
     question: r.question,
     lang,
@@ -250,7 +253,7 @@ export async function fetchQuestionsForCAMonthly(month: string, lang: "en" | "ta
     .order("published_date", { ascending: true })
     .order("created_at", { ascending: true });
   if (error) throw error;
-  return (data ?? []).map((r: any) => ({
+  return (data ?? []).filter(hasOptionList).map((r: any) => ({
     id: r.id,
     question: r.question,
     lang,
@@ -302,7 +305,7 @@ export async function fetchCAForUnit(
     throw error;
   }
   console.log(`[fetchCAForUnit] month=${month} unit=${unitSlug} lang=${lang} count=${data?.length ?? 0}`);
-  return (data ?? []) as CAQuestion[];
+  return ((data ?? []) as CAQuestion[]).filter(hasOptionList);
 }
 
 export async function fetchCAMonthlyUnitCounts(
@@ -346,7 +349,7 @@ export async function fetchCAMonthlyPreview(
     .order("published_date", { ascending: true })
     .limit(2);
   if (error) throw error;
-  return (data ?? []) as CAQuestion[];
+  return ((data ?? []) as CAQuestion[]).filter(hasOptionList);
 }
 
 // ─── CREATOR FUNCTIONS ────────────────────────────────────

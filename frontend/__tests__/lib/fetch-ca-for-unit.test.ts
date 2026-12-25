@@ -57,6 +57,14 @@ describe("fetchCAForUnit", () => {
     expect(mockFrom).not.toHaveBeenCalled();
   });
 
+  it("skips rows whose options are not a list", async () => {
+    const { fetchCAForUnit } = await import("@/lib/supabase");
+    const good = { id: "1", options: ["a", "b"] };
+    mockFrom.mockReturnValue(makeQueryChain({ data: [good, { id: "2", options: "a\nb" }], error: null }));
+
+    expect(await fetchCAForUnit("2026-12", "general-science", "en")).toEqual([good]);
+  });
+
   it("throws when the query errors", async () => {
     const { fetchCAForUnit } = await import("@/lib/supabase");
     mockFrom.mockReturnValue(makeQueryChain({ data: null, error: { message: "DB error" } }));
