@@ -3,14 +3,13 @@ import Link from "next/link";
 import {
   fetchCAMonthlyUnitCounts,
   fetchCAMonthlyPreview,
-  fetchCAForUnit,
   CA_UNIT_ORDER,
   CA_UNIT_LABELS,
   CAQuestion,
   CAUnitMeta,
 } from "../../../../lib/supabase";
 import { T, shadow } from "../../../../lib/tokens";
-import PdfDownloadButton from "../../../../components/PdfDownloadButton";
+import CAFullPdfButton from "../../../../components/CAFullPdfButton";
 import PdfBranding from "../../../../components/PdfBranding";
 import WhatsAppShareButton from "../../../../components/WhatsAppShareButton";
 import { UNIT_COLORS, UNIT_NUMERALS, getCountForUnit } from "@/lib/caUnits";
@@ -31,9 +30,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CAMonthlyTamilPage() {
-  const [taCounts, fullQuestions, ...previews] = await Promise.all([
+  const [taCounts, ...previews] = await Promise.all([
     fetchCAMonthlyUnitCounts(MONTH, "ta").catch((): CAUnitMeta[] => []),
-    Promise.all(CA_UNIT_ORDER.map((slug) => fetchCAForUnit(MONTH, slug, "ta").catch((): CAQuestion[] => []))),
     ...CA_UNIT_ORDER.map((slug) => fetchCAMonthlyPreview(MONTH, slug, "ta").catch((): CAQuestion[] => [])),
   ]);
 
@@ -156,20 +154,7 @@ export default async function CAMonthlyTamilPage() {
       </div>
 
       {/* FULL CONTENT — PRINT ONLY */}
-      <div className="pdf-only" style={{ padding: "24px 20px 0" }}>
-        {CA_UNIT_ORDER.map((slug, idx) => {
-          const label = CA_UNIT_LABELS[slug];
-          const qs = fullQuestions[idx] ?? [];
-          return (
-            <div key={slug}>
-              <h2 style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, margin: "20px 0 12px 0" }}>
-                {label.icon} அலகு {UNIT_NUMERALS[idx]} — {label.ta}
-              </h2>
-              {qs.map((q, i) => <CAQuestionCard key={q.id} q={q} num={i + 1} lang="ta" variant="hub" />)}
-            </div>
-          );
-        })}
-      </div>
+      <div id="ca-print-root" className="pdf-only" style={{ padding: "24px 20px 0" }} />
 
       <div className="no-print" style={{ padding: "24px 20px 0" }}>
         <div style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, marginBottom: 14 }}>மேலும் படிக்கவும்</div>
@@ -211,7 +196,7 @@ export default async function CAMonthlyTamilPage() {
           <div style={{ fontSize: 14, fontWeight: 700, color: T.text }}>⬇️ அக்டோபர் 2026 PDF பதிவிறக்கம்</div>
           <div style={{ fontSize: 12, color: T.textSec, marginTop: 2 }}>{totalCount || "—"} வினாக்கள் விடைகளுடன். உள்நுழைவுடன் இலவசம்.</div>
         </div>
-        <PdfDownloadButton style={{ background: T.green, color: "white", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" as const, boxShadow: shadow.green }}>பதிவிறக்கம்</PdfDownloadButton>
+        <CAFullPdfButton month={MONTH} lang="ta" style={{ background: T.green, color: "white", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" as const, boxShadow: shadow.green }}>பதிவிறக்கம்</CAFullPdfButton>
       </div>
 
       <div style={{ height: 100 }} />

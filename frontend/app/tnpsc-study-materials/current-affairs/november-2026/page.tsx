@@ -3,14 +3,13 @@ import Link from "next/link";
 import {
   fetchCAMonthlyUnitCounts,
   fetchCAMonthlyPreview,
-  fetchCAForUnit,
   CA_UNIT_ORDER,
   CA_UNIT_LABELS,
   CAQuestion,
   CAUnitMeta,
 } from "../../../../lib/supabase";
 import { T, shadow } from "../../../../lib/tokens";
-import PdfDownloadButton from "../../../../components/PdfDownloadButton";
+import CAFullPdfButton from "../../../../components/CAFullPdfButton";
 import PdfBranding from "../../../../components/PdfBranding";
 import WhatsAppShareButton from "../../../../components/WhatsAppShareButton";
 import { UNIT_COLORS, UNIT_NUMERALS, getCountForUnit } from "@/lib/caUnits";
@@ -34,9 +33,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CAMonthlyPage() {
-  const [enCounts, fullQuestions, ...previews] = await Promise.all([
+  const [enCounts, ...previews] = await Promise.all([
     fetchCAMonthlyUnitCounts(MONTH, "en").catch((): CAUnitMeta[] => []),
-    Promise.all(CA_UNIT_ORDER.map((slug) => fetchCAForUnit(MONTH, slug, "en").catch((): CAQuestion[] => []))),
     ...CA_UNIT_ORDER.map((slug) => fetchCAMonthlyPreview(MONTH, slug, "en").catch((): CAQuestion[] => [])),
   ]);
 
@@ -181,20 +179,7 @@ export default async function CAMonthlyPage() {
       </div>
 
       {/* FULL CONTENT — PRINT ONLY */}
-      <div className="pdf-only" style={{ padding: "24px 20px 0" }}>
-        {CA_UNIT_ORDER.map((slug, idx) => {
-          const label = CA_UNIT_LABELS[slug];
-          const qs = fullQuestions[idx] ?? [];
-          return (
-            <div key={slug}>
-              <h2 style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, margin: "20px 0 12px 0" }}>
-                {label.icon} Unit {UNIT_NUMERALS[idx]} — {label.en}
-              </h2>
-              {qs.map((q, i) => <CAQuestionCard key={q.id} q={q} num={i + 1} lang="en" variant="hub" />)}
-            </div>
-          );
-        })}
-      </div>
+      <div id="ca-print-root" className="pdf-only" style={{ padding: "24px 20px 0" }} />
 
       {/* INTERNAL LINKS */}
       <div className="no-print" style={{ padding: "24px 20px 0" }}>
@@ -238,7 +223,7 @@ export default async function CAMonthlyPage() {
           <div style={{ fontSize: 14, fontWeight: 700, color: T.text }}>⬇️ Download November 2026 as PDF</div>
           <div style={{ fontSize: 12, color: T.textSec, marginTop: 2 }}>All {totalCount || "—"} questions with answers. Free with login.</div>
         </div>
-        <PdfDownloadButton style={{ background: T.green, color: "white", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" as const, boxShadow: shadow.green }}>Download</PdfDownloadButton>
+        <CAFullPdfButton month={MONTH} lang="en" style={{ background: T.green, color: "white", border: "none", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" as const, boxShadow: shadow.green }}>Download</CAFullPdfButton>
       </div>
 
       <div style={{ height: 100 }} />
