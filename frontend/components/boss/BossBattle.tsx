@@ -40,7 +40,7 @@ const TX = {
   week: { ta: "இந்த வாரம்", en: "This week" },
   all: { ta: "மொத்தம்", en: "All time" },
   back: { ta: "அரண்மனைக்குத் திரும்பு", en: "Back to the palace" },
-  rivals: { ta: "🤖 அரண்மனைப் போட்டியாளர்கள் கணினி வீரர்கள்", en: "🤖 Palace rivals are computer players" },
+  rivals: { ta: "🤖 = கணினி வீரர் (உண்மையான நபர் அல்ல)", en: "🤖 = computer player, not a real person" },
   noBoard: { ta: "தரவரிசையை ஏற்ற முடியவில்லை", en: "Couldn't load the leaderboard" },
   saving: { ta: "சேமிக்கப்படுகிறது…", en: "Saving…" },
   saved: { ta: "உங்கள் மதிப்பெண் சேமிக்கப்பட்டது", en: "Your score is saved" },

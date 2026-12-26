@@ -24,7 +24,7 @@ Running log, most recent first. Every session should read this before doing SEO/
 - **2026-08-28 — OPEN, not yet fixed: `/subjects` and `/current-affairs` fetch their real content (chapter counts, today's questions) client-side in `useEffect`.** Not a deliberate performance choice (no commit documents a reason) — just the default pattern the pages were built with. Crawlers see an empty shell on first paint. Fix pattern: server-fetch + pass to client component, like `/experts/page.tsx` does.
 - **Confirmed via GA/Search Console data (Aug 2026):** archaeology/Keeladi-topic current affairs pages are the site's best organic performer (May 2026 page: 79 clicks, 1314 impressions, ~position 6). Total site organic search traffic is still very low (~130 clicks/28 days pre-fix). Worth leaning into topical/newsy content in that vein.
 
-- **2026-12-27 — ADDED: Palace Battle (Daily Boss Battle).** The leaderboard is topped up with palace-character rivals that must always carry the 🤖 computer-player tag; real players replace them one for one. Scores are marked on the server, only first names are public, and the first finished battle of the Indian day is the ranked one. Not in the bottom nav on purpose (already full).
+- **2026-12-27 — ADDED: Palace Battle (Daily Boss Battle).** The leaderboard is topped up with computer rivals (palace and made-up names, a different ten each week) that must always carry the 🤖 computer-player tag; real players replace them one for one. Scores are marked on the server, only first names are public, and the first finished battle of the Indian day is the ranked one. Not in the bottom nav on purpose (already full).
 
 ## What This App Is
 

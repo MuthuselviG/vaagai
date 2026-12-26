@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  BOARD_SIZE, buildBoard, istDate, pickQuestions, publicName, RIVALS, rivalTotals, scoreBattle, summarise, weekdayIndex, weekStart,
+  BOARD_SIZE, buildBoard, istDate, pickQuestions, publicName, RIVALS, rivalTotals, scoreBattle, summarise, weekdayIndex, weekRivals, weekStart,
   type BossQuestion,
 } from "@/lib/bossBattle";
 
@@ -64,10 +64,18 @@ describe("scoreBattle", () => {
 
 describe("leaderboard", () => {
   it("labels every rival as a computer player and no real player as one", () => {
-    const board = buildBoard([{ user_id: "u1", name: "Selvi Kumar", total: 900 }], "week", "2026-12-30", "u1");
+    const board = buildBoard([{ user_id: "u1", name: "Revathi Kumar", total: 900 }], "week", "2026-12-30", "u1");
     const rivals: string[] = RIVALS.map((r) => r.en);
     for (const row of board) expect(row.computer).toBe(rivals.includes(row.en));
-    expect(board.find((r) => r.me)).toMatchObject({ en: "Selvi", computer: false });
+    expect(board.find((r) => r.me)).toMatchObject({ en: "Revathi", computer: false });
+  });
+  it("shows a different ten of the thirty names each week", () => {
+    const names = (d: string) => weekRivals(d).map((r) => r.en);
+    expect(RIVALS).toHaveLength(30);
+    expect(new Set(RIVALS.map((r) => r.en)).size).toBe(30);
+    expect(new Set(names("2026-12-30")).size).toBe(10);
+    expect(names("2026-12-28")).toEqual(names("2027-01-03"));
+    expect(names("2027-01-04")).not.toEqual(names("2027-01-03"));
   });
   it("retires rivals as real players arrive", () => {
     const players = (n: number) => Array.from({ length: n }, (_, i) => ({ user_id: `u${i}`, name: `P${i}`, total: 10 }));

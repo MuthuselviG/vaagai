@@ -118,20 +118,53 @@ export function scoreBattle(marked: Marked[]): BattleResult {
 
 // ─── LEADERBOARD ─────────────────────────────────────────
 
-// Computer players from the palace. They are always labelled as computer
-// players on screen: never remove `computer: true` from these rows.
+// Computer players: palace characters and made-up names. They are always
+// labelled as computer players on screen: never remove `computer: true` from
+// these rows.
 export const RIVALS = [
-  { ta: "நந்தினி", en: "Nandini", skill: 1290 },
-  { ta: "ஆதித்த கரிகாலன்", en: "Aditha Karikalan", skill: 1210 },
-  { ta: "ஆழ்வார்க்கடியான்", en: "Azhwarkadiyan", skill: 1120 },
-  { ta: "பெரிய பழுவேட்டரையர்", en: "Periya Pazhuvettaraiyar", skill: 1030 },
-  { ta: "பூங்குழலி", en: "Poonguzhali", skill: 940 },
-  { ta: "பார்த்திபேந்திரன்", en: "Parthibendran", skill: 850 },
-  { ta: "வானதி", en: "Vanathi", skill: 760 },
-  { ta: "கந்தமாறன்", en: "Kandamaran", skill: 670 },
-  { ta: "சேந்தன் அமுதன்", en: "Senthan Amudhan", skill: 580 },
-  { ta: "ரவிதாசன்", en: "Ravidasan", skill: 490 },
+  { ta: "நந்தினி", en: "Nandini" },
+  { ta: "ஆதித்த கரிகாலன்", en: "Aditha Karikalan" },
+  { ta: "ஆழ்வார்க்கடியான்", en: "Azhwarkadiyan" },
+  { ta: "பெரிய பழுவேட்டரையர்", en: "Periya Pazhuvettaraiyar" },
+  { ta: "பூங்குழலி", en: "Poonguzhali" },
+  { ta: "பார்த்திபேந்திரன்", en: "Parthibendran" },
+  { ta: "வானதி", en: "Vanathi" },
+  { ta: "கந்தமாறன்", en: "Kandamaran" },
+  { ta: "சேந்தன் அமுதன்", en: "Senthan Amudhan" },
+  { ta: "ரவிதாசன்", en: "Ravidasan" },
+  { ta: "நிலா", en: "Nila" },
+  { ta: "கயல்", en: "Kayal" },
+  { ta: "இனியன்", en: "Iniyan" },
+  { ta: "மலர்", en: "Malar" },
+  { ta: "எழில்", en: "Ezhil" },
+  { ta: "அமுதன்", en: "Amudhan" },
+  { ta: "தாமரை", en: "Thamarai" },
+  { ta: "வெற்றி", en: "Vetri" },
+  { ta: "யாழினி", en: "Yazhini" },
+  { ta: "மாறன்", en: "Maran" },
+  { ta: "செல்வி", en: "Selvi" },
+  { ta: "கதிர்", en: "Kathir" },
+  { ta: "ஓவியா", en: "Oviya" },
+  { ta: "அறிவு", en: "Arivu" },
+  { ta: "மீனா", en: "Meena" },
+  { ta: "புகழ்", en: "Pugazh" },
+  { ta: "இசை", en: "Isai" },
+  { ta: "மதி", en: "Madhi" },
+  { ta: "குமரன்", en: "Kumaran" },
+  { ta: "தமிழ்", en: "Tamizh" },
 ] as const;
+
+// Strength belongs to the seat, so the board keeps the same spread whoever sits in it.
+const SEAT_SKILLS = [1290, 1210, 1120, 1030, 940, 850, 760, 670, 580, 490];
+
+/** A different ten names each week, the same for everyone. */
+export function weekRivals(today: string) {
+  const monday = weekStart(today);
+  return [...RIVALS]
+    .sort((a, b) => hash(monday + a.en) - hash(monday + b.en))
+    .slice(0, SEAT_SKILLS.length)
+    .map((r, i) => ({ ...r, skill: SEAT_SKILLS[i] }));
+}
 
 export const BOARD_SIZE = 10;
 
@@ -147,7 +180,7 @@ export function rivalDayScore(rival: { en: string; skill: number }, date: string
 export function rivalTotals(scope: Scope, today: string) {
   const monday = weekStart(today);
   const from = scope === "week" || RIVALS_SINCE > monday ? monday : RIVALS_SINCE;
-  return RIVALS.map((r) => {
+  return weekRivals(today).map((r) => {
     let score = 0;
     for (let d = from; d <= today; d = addDays(d, 1)) score += rivalDayScore(r, d);
     return { ta: r.ta, en: r.en, score };
