@@ -11,6 +11,7 @@ import {
 import { T, shadow } from "../../../../lib/tokens";
 import CAFullPdfButton from "../../../../components/CAFullPdfButton";
 import PdfBranding from "../../../../components/PdfBranding";
+import { BossBattleLink } from "@/components/boss/BossBattleCards";
 import WhatsAppShareButton from "../../../../components/WhatsAppShareButton";
 import { UNIT_COLORS, UNIT_NUMERALS, getCountForUnit } from "@/lib/caUnits";
 import CAQuestionCard from "@/components/CAQuestionCard";
@@ -114,6 +115,8 @@ export default async function CAMonthlyTamilPage() {
           </div>
         </div>
       </div>
+
+      <BossBattleLink lang="ta" />
 
       <div style={{ padding: "24px 20px 0" }}>
         <div style={{ fontFamily: "serif", fontSize: 20, fontWeight: 700, marginBottom: 4 }}>அலகு வாரியாக படிக்கவும்</div>

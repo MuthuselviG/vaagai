@@ -96,6 +96,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE}/subjects`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/tnpsc-study-materials`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/current-affairs/boss-battle`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
+    { url: `${BASE}/current-affairs/boss-battle-tamil`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE}/current-affairs`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/tnpsc-study-materials/current-affairs`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/tnpsc-study-materials/ai-tnpsc-group-4-pyq-analysis`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

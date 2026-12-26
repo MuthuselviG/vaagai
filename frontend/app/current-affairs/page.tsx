@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { T, shadow } from "../../lib/tokens";
 import QuestionText from "../../components/QuestionText";
+import { BossBattleBanner } from "../../components/boss/BossBattleCards";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -216,6 +217,8 @@ export default function CurrentAffairsPage() {
 
       {/* CONTENT */}
       <div style={{ padding: "16px 16px 0" }}>
+
+        <BossBattleBanner lang={lang} />
 
         {/* Challenge button */}
         <button

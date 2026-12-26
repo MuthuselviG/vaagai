@@ -8,6 +8,7 @@ import { slugify } from "../lib/slugify";
 import { READING_ONLY_PACK_IDS } from "../lib/supabase";
 import HomeLangToggle from "../components/HomeLangToggle";
 import HomeLoginButton from "../components/HomeLoginButton";
+import { BossBattleHero } from "../components/boss/BossBattleCards";
 
 type FeaturedPack = {
   id: string;
@@ -245,6 +246,8 @@ export default async function HomePage() {
             தினசரி Current Affairs ✨ தமிழ் விளக்கங்கள்
           </p>
         </div>
+
+        <BossBattleHero lang={lang} />
 
         {/* Main CTA */}
         <Link

@@ -11,6 +11,7 @@ import {
 } from "../../../../../lib/supabase";
 import { T, shadow } from "../../../../../lib/tokens";
 import PdfBranding from "../../../../../components/PdfBranding";
+import { BossBattleLink } from "@/components/boss/BossBattleCards";
 import WhatsAppShareButton from "../../../../../components/WhatsAppShareButton";
 import { UNIT_COLORS, UNIT_NUMERALS } from "@/lib/caUnits";
 import CAQuestionCard from "@/components/CAQuestionCard";
@@ -109,6 +110,8 @@ export default async function CAUnitPage({ params }: { params: Promise<{ unit: s
           : questions.map((q, i) => <CAQuestionCard key={q.id} q={q} num={i + 1} lang="en" variant="unit" />)
         }
       </div>
+
+      <BossBattleLink lang="en" />
 
       {/* INTERNAL LINKS */}
       <div className="no-print" style={{ padding: "24px 20px 0" }}>
