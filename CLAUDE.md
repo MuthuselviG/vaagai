@@ -24,6 +24,8 @@ Running log, most recent first. Every session should read this before doing SEO/
 - **2026-08-28 — OPEN, not yet fixed: `/subjects` and `/current-affairs` fetch their real content (chapter counts, today's questions) client-side in `useEffect`.** Not a deliberate performance choice (no commit documents a reason) — just the default pattern the pages were built with. Crawlers see an empty shell on first paint. Fix pattern: server-fetch + pass to client component, like `/experts/page.tsx` does.
 - **Confirmed via GA/Search Console data (Aug 2026):** archaeology/Keeladi-topic current affairs pages are the site's best organic performer (May 2026 page: 79 clicks, 1314 impressions, ~position 6). Total site organic search traffic is still very low (~130 clicks/28 days pre-fix). Worth leaning into topical/newsy content in that vein.
 
+- **2026-12-27 — ADDED: Palace Battle (Daily Boss Battle).** The leaderboard is topped up with computer rivals (palace and made-up names, a different ten each week) that must always carry the 🤖 computer-player tag; real players replace them one for one. Scores are marked on the server, only first names are public, and the first finished battle of the Indian day is the ranked one. Not in the bottom nav on purpose (already full).
+
 ## What This App Is
 
 **MCQ Palagu** (`mcqpalagu.in`) is a bilingual (Tamil + English) MCQ practice platform for Tamil Nadu government exam aspirants — TNPSC Group 2, Group 4, TET, TNUSRB. Built under the repo name `vaagai`.
@@ -76,6 +78,7 @@ vaagai/
 | `/mock/[year]/result` | Results and review |
 | `/pyq/[group]/[year]` | PYQ paper selector |
 | `/current-affairs` | Daily CA — calendar view, last 7 days, monthly drill |
+| `/current-affairs/boss-battle` (+ `-tamil`) | Palace Battle — daily 3D quiz battle with weekly leaderboard |
 | `/tnpsc-study-materials` | Study material hub (SEO-optimized server pages) |
 | `/tnpsc-study-materials/current-affairs/[month]` | CA by month |
 | `/tnpsc-study-materials/current-affairs/[month]/[unit]` | CA unit detail |
@@ -104,6 +107,7 @@ vaagai/
 ## Key Lib Files
 
 - **lib/supabase.ts** — All DB query functions (fetchChapterCounts, fetchQuestionsForLevel, fetchQuestionsForPYQ, fetchQuestionsForPack, fetchCAForUnit, createPack, publishPack, etc.)
+- **lib/bossBattle.ts** — Palace Battle rules (dates in IST, question pick, scoring, leaderboard, computer rivals). Shared by game, API and tests; `bossBattleServer.ts` is server-only
 - **lib/tokens.ts** — Design tokens (colors, shadows — used as inline styles throughout)
 - **lib/constants.ts** — TAMIL_NADU_TALUKS (128 taluks for onboarding)
 - **lib/session.ts** — localStorage session management (last 100 sessions)
@@ -124,6 +128,7 @@ vaagai/
 | `chapter_usage` | user_id, class, subject, chapter, tests_taken |
 | `creators` | id, user_id, name, slug, verified, section (vazhikatti/buddies), accent_color, bio |
 | `packs` | id, creator_id, name, subject, exams (jsonb), is_published, is_free |
+| `boss_battle_scores` | user_id, battle_date (IST; one row per player per day), score, correct_count, best_combo, seconds, won, lang — server-only access, see `supabase/boss_battle.sql` |
 | `current_affairs` | id, question, options, correct_option, explanation, topic, subject, published_date, lang |
 
 ---

@@ -9,6 +9,7 @@ import {
 } from "../../../../../lib/supabase";
 import { T, shadow } from "../../../../../lib/tokens";
 import PdfBranding from "../../../../../components/PdfBranding";
+import { BossBattleLink } from "@/components/boss/BossBattleCards";
 import WhatsAppShareButton from "../../../../../components/WhatsAppShareButton";
 import { UNIT_COLORS, UNIT_NUMERALS } from "@/lib/caUnits";
 import CAQuestionCard from "@/components/CAQuestionCard";
@@ -104,6 +105,8 @@ export default async function CAUnitTamilPage({ params }: { params: Promise<{ un
           : questions.map((q, i) => <CAQuestionCard key={q.id} q={q} num={i + 1} lang="ta" variant="unit" />)
         }
       </div>
+
+      <BossBattleLink lang="ta" />
 
       <div className="no-print" style={{ padding: "24px 20px 0" }}>
         <div style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, marginBottom: 14 }}>மேலும் செப்டம்பர் 2026 அலகுகள்</div>

@@ -73,6 +73,11 @@ test("/current-affairs — daily CA page", async ({ request }) => {
   await expectStatus(request, "/current-affairs", 200);
 });
 
+test("/current-affairs/boss-battle — Palace Battle (EN + TA)", async ({ request }) => {
+  await expectStatus(request, "/current-affairs/boss-battle", 200);
+  await expectStatus(request, "/current-affairs/boss-battle-tamil", 200);
+});
+
 test("/onboarding — onboarding page", async ({ request }) => {
   await expectStatus(request, "/onboarding", 200);
 });

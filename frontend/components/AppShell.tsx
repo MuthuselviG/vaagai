@@ -107,6 +107,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const hideNav =
     pathname.startsWith("/practice") ||
     pathname.startsWith("/mock/") ||
+    pathname.startsWith("/current-affairs/boss-battle") ||
     pathname.startsWith("/admin");
 
   const [user, setUser] = useState<{ id: string; email?: string } | null>(null);

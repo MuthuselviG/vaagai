@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { T, shadow } from "../../lib/tokens";
 import HomeLangToggle from "../../components/HomeLangToggle";
 import WhatsAppShareButton from "../../components/WhatsAppShareButton";
+import { BossBattleLink } from "../../components/boss/BossBattleCards";
 import { fetchCAAvailableMonths } from "../../lib/supabase";
 
 export const metadata: Metadata = {
@@ -114,6 +115,8 @@ export default async function StudyMaterialsPage() {
           {c.subtitle}
         </p>
       </div>
+
+      <BossBattleLink lang={lang} />
 
       <div style={{ padding: "16px 16px 0" }}>
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 12 }}>

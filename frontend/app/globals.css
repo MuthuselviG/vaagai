@@ -27,6 +27,28 @@ html {
   }
 }
 
+/* Palace Battle cards: picture on top on phones, beside the text on desktop */
+.boss-card { display: block; }
+.boss-pic { display: block; position: relative; }
+@media (min-width: 768px) {
+  .boss-card { display: flex; }
+  .boss-pic { width: 42%; flex-shrink: 0; }
+  .boss-text { flex: 1; justify-content: center; }
+}
+
+/* Glow for the hero on the home page */
+@keyframes boss-glow {
+  from { box-shadow: 0 10px 24px rgba(92, 20, 28, 0.35); }
+  to { box-shadow: 0 10px 34px rgba(233, 185, 73, 0.65); }
+}
+.boss-glow {
+  box-shadow: 0 10px 24px rgba(92, 20, 28, 0.35);
+  animation: boss-glow 2s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boss-glow { animation: none; }
+}
+
 .settings-menu {
   position: absolute;
   bottom: 60px;

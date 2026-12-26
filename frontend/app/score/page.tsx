@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { BossBattleChallenge } from "@/components/boss/BossBattleCards";
+import BossBattleScoreCard from "@/components/boss/BossBattleScoreCard";
+import type { Lang } from "@/lib/bossBattle";
 
 type LocalResponse = {
   question_id: string;
@@ -24,6 +27,8 @@ type LocalSession = {
   correct_count: number;
   responses: LocalResponse[];
 };
+
+type QuizDone = { correct: number; total: number };
 
 const STORAGE_KEY = "mcqpalagu_sessions";
 const LANG_KEY = "mcqpalagu_lang";
@@ -163,11 +168,18 @@ export default function ScorePage() {
   const [sessions, setSessions] = useState<LocalSession[]>([]);
   const [filter, setFilter] = useState("All");
   const [lang, setLang] = useState("en");
+  // Set only when arriving straight from a daily current affairs quiz.
+  const [quizDone, setQuizDone] = useState<QuizDone | null>(null);
 
   useEffect(() => {
     setSessions(getSessions());
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === "ta" || saved === "en") setLang(saved);
+    const p = new URLSearchParams(window.location.search);
+    const total = Number(p.get("total"));
+    if (p.get("subject") === "current-affairs" && p.get("chapter") === "daily" && total > 0) {
+      setQuizDone({ correct: Number(p.get("correct")) || 0, total });
+    }
   }, []);
 
   const t = T[lang as "en" | "ta"];
@@ -289,6 +301,18 @@ export default function ScorePage() {
       </div>
 
       <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "none", padding: "14px 14px 160px", display: "flex", flexDirection: "column", gap: 12 }}>
+
+        {quizDone && (
+          <>
+            <div style={{ background: "#fff", border: "2px solid #E0E2ED", borderRadius: 18, padding: 18, textAlign: "center", flexShrink: 0 }}>
+              <div style={{ fontSize: 14, color: "#555" }}>{lang === "ta" ? "இன்றைய தேர்வு முடிந்தது" : "Today's quiz is done"}</div>
+              <div style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.2, color: scoreColor(pct(quizDone.correct, quizDone.total)) }}>{quizDone.correct}/{quizDone.total}</div>
+            </div>
+            <BossBattleChallenge lang={lang as Lang} />
+          </>
+        )}
+
+        <BossBattleScoreCard lang={lang as Lang} />
 
         {isEmpty ? (
           <div style={{ textAlign: "center", padding: "60px 20px" }}>
