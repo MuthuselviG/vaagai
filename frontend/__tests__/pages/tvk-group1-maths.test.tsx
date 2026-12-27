@@ -1,6 +1,6 @@
 import { readFileSync } from "fs";
 import path from "path";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const { fetchSolved, cookie } = vi.hoisted(() => ({ fetchSolved: vi.fn(), cookie: { value: "en" } }));
@@ -15,6 +15,7 @@ vi.mock("@/components/WhatsAppShareButton", () => ({ default: () => null }));
 
 import Page, { metadata } from "@/app/tnpsc-study-materials/er-thangamuthu/tvk-maths/group-1-maths-pyq/page";
 import PackDetailClient from "@/app/experts/[slug]/[packId]/PackDetailClient";
+import { pageNumbers } from "@/components/QuestionPager";
 import NewPackStrip from "@/components/NewPackStrip";
 import { TVK_GROUP1_MATHS_PACK_ID, TVK_GROUP1_MATHS_PATH } from "@/lib/packTests";
 
@@ -29,7 +30,9 @@ describe("Group 1 maths reading page", () => {
   it("shows every question with its answer and links to the three tests", async () => {
     fetchSolved.mockResolvedValue(rows);
     render(await Page());
-    expect(screen.getAllByRole("article")).toHaveLength(150);
+    // All 150 stay in the HTML for search engines; ten are visible.
+    expect(document.querySelectorAll("article")).toHaveLength(150);
+    expect(screen.getAllByRole("article")).toHaveLength(10);
     expect(screen.getByText("Because 150")).toBeInTheDocument();
     expect(screen.getAllByText("✅ Answer · C")).toHaveLength(150);
     const offsets = screen.getAllByRole("link", { name: /^Start test: Test \d$/ }).map((a) => new URL(a.getAttribute("href")!, "https://x.in").searchParams.get("offset"));
@@ -50,6 +53,55 @@ describe("Group 1 maths reading page", () => {
     expect(read("app/tnpsc-study-materials/page.tsx")).toContain("href={TVK_GROUP1_MATHS_PATH}");
     expect(read("app/sitemap.ts")).toContain(TVK_GROUP1_MATHS_PATH);
     expect(metadata.alternates?.canonical).toBe(`https://mcqpalagu.in${TVK_GROUP1_MATHS_PATH}`);
+  });
+});
+
+describe("Paging through the questions", () => {
+  const visible = () => screen.getAllByRole("article").map((a) => a.id);
+  beforeEach(() => {
+    cookie.value = "en";
+    fetchSolved.mockReset().mockResolvedValue(rows);
+    sessionStorage.clear();
+    window.history.replaceState(null, "", TVK_GROUP1_MATHS_PATH);
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  it("moves with Next, Previous and the page numbers without changing the link", async () => {
+    render(await Page());
+    expect(screen.getByRole("button", { name: /Previous/ })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /Next/ }));
+    expect(visible()[0]).toBe("q11");
+    fireEvent.click(screen.getByRole("button", { name: "Page 15" }));
+    expect(visible()).toEqual(rows.slice(140).map((_, i) => `q${141 + i}`));
+    expect(screen.getByRole("button", { name: /Next/ })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /Previous/ }));
+    expect(visible()[0]).toBe("q131");
+    expect(window.location.pathname + window.location.hash).toBe(TVK_GROUP1_MATHS_PATH);
+  });
+
+  it("opens the right page from a question link, and reopens the last page after a test", async () => {
+    window.history.replaceState(null, "", "#q51");
+    const { unmount } = render(await Page());
+    expect(visible()[0]).toBe("q51");
+    fireEvent.click(screen.getByRole("button", { name: /Next/ }));
+    unmount();
+    render(await Page());
+    expect(visible()[0]).toBe("q61");
+  });
+
+  it("offers the test at the end of its 50 questions", async () => {
+    render(await Page());
+    const endLinks = () => screen.queryAllByRole("link", { name: /^Start test: Test \d →$/ });
+    expect(endLinks()).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "Page 5" }));
+    expect(endLinks().map((a) => a.textContent)).toEqual(["Start test: Test 1 →"]);
+  });
+
+  it("keeps the page numbers short", () => {
+    expect(pageNumbers(1, 15)).toEqual([1, 2, 3, 4, 5, null, 15]);
+    expect(pageNumbers(8, 15)).toEqual([1, null, 7, 8, 9, null, 15]);
+    expect(pageNumbers(15, 15)).toEqual([1, null, 11, 12, 13, 14, 15]);
+    expect(pageNumbers(2, 3)).toEqual([1, 2, 3]);
   });
 });
 
