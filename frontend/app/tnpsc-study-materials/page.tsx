@@ -7,6 +7,7 @@ import HomeLangToggle from "../../components/HomeLangToggle";
 import WhatsAppShareButton from "../../components/WhatsAppShareButton";
 import { BossBattleLink } from "../../components/boss/BossBattleCards";
 import AutoPackCards from "@/components/AutoPackCards";
+import StudyPackCard, { CARD_COLORS } from "@/components/StudyPackCard";
 import { fetchCAAvailableMonths, fetchReadingPacks } from "../../lib/supabase";
 
 export const metadata: Metadata = {
@@ -30,20 +31,10 @@ const COPY = {
     pyqCta: "View analysis →",
     tvkHeading: "Teacher Shortcuts & Practice Sets",
     group1Title: "Group 1 Maths PYQ",
-    group1Desc: "150 solved previous year questions by Er. Thangamuthu (TVK) — read them or take 3 tests of 50.",
-    group1Cta: "View & Practice →",
     tvkTitle: "TVK Maths Test 01",
-    tvkDesc: "50 solved questions by Er. Thangamuthu — number system, surds, simplification & figure counting.",
-    tvkCta: "View & Practice →",
     historyTitle: "Class 6 History (Samacheer Kalvi)",
-    historyDesc: "166 Tamil Q&A by Rohit Kalai — Term 1 ready now, Term 2 coming soon, term by term.",
-    historyCta: "Browse book →",
     nitiTitle: "NITI Aayog — Q&A",
-    nitiDesc: "196 bilingual Q&A by Er. Thangamuthu (TVK) — establishment, leadership, vision & mission, indices & reports.",
-    nitiCta: "Browse unit by unit →",
     gkTitle: "Daily GK Thoughts — June 2026",
-    gkDesc: "Tamil GK Q&A by Daily GK Thoughts — important days, facts & more, with practice mode.",
-    gkCta: "Read & Practice →",
   },
   ta: {
     title: <>TNPSC <span style={{ color: T.indigo }}>படிப்பகம்</span></>,
@@ -56,20 +47,10 @@ const COPY = {
     pyqCta: "பகுப்பாய்வைப் பார்க்க →",
     tvkHeading: "ஆசிரியர் ஷார்ட்கட் & பயிற்சி தொகுப்புகள்",
     group1Title: "குரூப் 1 கணிதம் PYQ",
-    group1Desc: "Er. தங்கமுத்து (TVK) வழங்கும் 150 முந்தைய ஆண்டு வினாக்கள், விளக்கங்களுடன் — படிக்கலாம் அல்லது 50 வினாக்கள் கொண்ட 3 தேர்வுகளாக எழுதலாம்.",
-    group1Cta: "பார்க்க & பயிற்சி →",
     tvkTitle: "TVK Maths Test 01",
-    tvkDesc: "Er. தங்கமுத்து வழங்கும் 50 தீர்வு கேள்விகள் — எண் அமைப்பு, வர்க்கமூலங்கள், எளிமையாக்கல் & உருவ எண்ணிக்கை.",
-    tvkCta: "பார்க்க & பயிற்சி →",
     historyTitle: "6ஆம் வகுப்பு வரலாறு (சமச்சீர் கல்வி)",
-    historyDesc: "கலையரசன் ரா வழங்கும் 166 தமிழ் வினா-விடைகள் — Term 1 தயார், Term 2 டெர்ம் வாரியாக விரைவில்.",
-    historyCta: "புத்தகத்தைப் பார்க்க →",
     nitiTitle: "NITI Aayog — வினா-விடை",
-    nitiDesc: "Er. தங்கமுத்து (TVK) வழங்கும் 196 இருமொழி வினா-விடைகள் — தோற்றம், தலைமை, நோக்கம் & பணி, குறியீடுகள் & அறிக்கைகள்.",
-    nitiCta: "அலகு வாரியாகப் பார்க்க →",
     gkTitle: "Daily GK Thoughts — ஜூன் 2026",
-    gkDesc: "Daily GK Thoughts வழங்கும் தமிழ் பொது அறிவு வினா-விடைகள் — முக்கிய தினங்கள், தகவல்கள் மற்றும் பயிற்சி முறையுடன்.",
-    gkCta: "படிக்க & பயிற்சி →",
   },
 };
 
@@ -218,65 +199,16 @@ export default async function StudyMaterialsPage() {
       <div style={{ padding: "20px 16px 0" }}>
         <h2 style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, margin: "0 0 12px 0" }}>{c.tvkHeading}</h2>
         <AutoPackCards packs={packs} lang={lang} />
-        <Link href={TVK_GROUP1_MATHS_PATH} style={{
-          display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
-          padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontFamily: "serif", fontSize: 15, fontWeight: 700, color: T.text }}>{c.group1Title}</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: T.indigo, background: T.indigoLight, border: `1px solid ${T.indigoMid}`, padding: "3px 10px", borderRadius: 20 }}>150 Qs</span>
-          </div>
-          <p style={{ fontSize: 13, color: T.textSec, margin: "0 0 8px", lineHeight: 1.45 }}>{c.group1Desc}</p>
-          <span style={{ fontSize: 13, fontWeight: 700, color: T.indigo }}>{c.group1Cta}</span>
-        </Link>
-
-        <Link href="/tnpsc-study-materials/er-thangamuthu/tvk-maths/test-01" style={{
-          display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
-          padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontFamily: "serif", fontSize: 15, fontWeight: 700, color: T.text }}>{c.tvkTitle}</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: T.indigo, background: T.indigoLight, border: `1px solid ${T.indigoMid}`, padding: "3px 10px", borderRadius: 20 }}>50 Qs</span>
-          </div>
-          <p style={{ fontSize: 13, color: T.textSec, margin: "0 0 8px", lineHeight: 1.45 }}>{c.tvkDesc}</p>
-          <span style={{ fontSize: 13, fontWeight: 700, color: T.indigo }}>{c.tvkCta}</span>
-        </Link>
-
-        <Link href="/tnpsc-study-materials/rohit-kalai/class-6-history-samacheer-kalvi" style={{
-          display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
-          padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontFamily: "serif", fontSize: 15, fontWeight: 700, color: T.text }}>{c.historyTitle}</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: T.indigo, background: T.indigoLight, border: `1px solid ${T.indigoMid}`, padding: "3px 10px", borderRadius: 20 }}>166 Q&A</span>
-          </div>
-          <p style={{ fontSize: 13, color: T.textSec, margin: "0 0 8px", lineHeight: 1.45 }}>{c.historyDesc}</p>
-          <span style={{ fontSize: 13, fontWeight: 700, color: T.indigo }}>{c.historyCta}</span>
-        </Link>
-
-        <Link href="/tnpsc-study-materials/er-thangamuthu/niti-aayog" style={{
-          display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
-          padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontFamily: "serif", fontSize: 15, fontWeight: 700, color: T.text }}>{c.nitiTitle}</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: T.indigo, background: T.indigoLight, border: `1px solid ${T.indigoMid}`, padding: "3px 10px", borderRadius: 20 }}>196 Q&A</span>
-          </div>
-          <p style={{ fontSize: 13, color: T.textSec, margin: "0 0 8px", lineHeight: 1.45 }}>{c.nitiDesc}</p>
-          <span style={{ fontSize: 13, fontWeight: 700, color: T.indigo }}>{c.nitiCta}</span>
-        </Link>
-
-        <Link href="/tnpsc-study-materials/daily-gk-thoughts/june-2026" style={{
-          display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
-          padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontFamily: "serif", fontSize: 15, fontWeight: 700, color: T.text }}>{c.gkTitle}</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: T.indigo, background: T.indigoLight, border: `1px solid ${T.indigoMid}`, padding: "3px 10px", borderRadius: 20 }}>Daily</span>
-          </div>
-          <p style={{ fontSize: 13, color: T.textSec, margin: "0 0 8px", lineHeight: 1.45 }}>{c.gkDesc}</p>
-          <span style={{ fontSize: 13, fontWeight: 700, color: T.indigo }}>{c.gkCta}</span>
-        </Link>
+        <StudyPackCard href={TVK_GROUP1_MATHS_PATH} color={CARD_COLORS[2]} initials="TVK" lang={lang}
+          title={c.group1Title} by={lang === "ta" ? "Er. தங்கமுத்து (TVK)" : "Er. Thangamuthu (TVK)"} count={lang === "ta" ? "150 வினாக்கள்" : "150 Qs"} />
+        <StudyPackCard href="/tnpsc-study-materials/er-thangamuthu/tvk-maths/test-01" color={CARD_COLORS[3]} initials="TVK" lang={lang}
+          title={c.tvkTitle} by={lang === "ta" ? "Er. தங்கமுத்து (TVK)" : "Er. Thangamuthu (TVK)"} count={lang === "ta" ? "50 வினாக்கள்" : "50 Qs"} />
+        <StudyPackCard href="/tnpsc-study-materials/rohit-kalai/class-6-history-samacheer-kalvi" color={CARD_COLORS[4]} initials="கர" lang={lang}
+          title={c.historyTitle} by={lang === "ta" ? "கலையரசன் ரா" : "Rohit Kalai"} count={lang === "ta" ? "166 வினா-விடை" : "166 Q&A"} />
+        <StudyPackCard href="/tnpsc-study-materials/er-thangamuthu/niti-aayog" color={CARD_COLORS[0]} initials="TVK" lang={lang}
+          title={c.nitiTitle} by={lang === "ta" ? "Er. தங்கமுத்து (TVK)" : "Er. Thangamuthu (TVK)"} count={lang === "ta" ? "196 வினா-விடை" : "196 Q&A"} />
+        <StudyPackCard href="/tnpsc-study-materials/daily-gk-thoughts/june-2026" color={CARD_COLORS[1]} initials="DG" lang={lang}
+          title={c.gkTitle} by={"Daily GK Thoughts"} count={lang === "ta" ? "Daily" : "Daily"} />
       </div>
 
       <div style={{ height: 100 }} />
