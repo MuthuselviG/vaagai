@@ -6,9 +6,11 @@ import { T, shadow } from "@/lib/tokens";
 import HomeLangToggle from "@/components/HomeLangToggle";
 import WhatsAppShareButton from "@/components/WhatsAppShareButton";
 import SolvedQuestionCard, { SolvedQuestionStyles } from "@/components/SolvedQuestionCard";
+import QuestionPager from "@/components/QuestionPager";
 import { fetchSolvedPackQuestions } from "@/lib/supabase";
 import { TVK_GROUP1_MATHS_PACK_ID, TVK_GROUP1_MATHS_PATH, getPackTests, packPracticeHref } from "@/lib/packTests";
 
+const PAGE_SIZE = 10;
 const PAGE_URL = `https://mcqpalagu.in${TVK_GROUP1_MATHS_PATH}`;
 const PACK = { id: TVK_GROUP1_MATHS_PACK_ID, name: "Group 1 Maths PYQ", creatorName: "Er Thangamuthu (TVK)" };
 
@@ -78,6 +80,28 @@ export default async function TVKGroup1MathsPage() {
   if (questions.length === 0) notFound();
   const tests = getPackTests(TVK_GROUP1_MATHS_PACK_ID, questions.length);
 
+  // Ten questions at a time; the last page of each test ends with its start button.
+  const pages = Array.from({ length: Math.ceil(questions.length / PAGE_SIZE) }, (_, i) => {
+    const from = i * PAGE_SIZE + 1;
+    const to = Math.min(from + PAGE_SIZE - 1, questions.length);
+    const test = tests.find((t) => from >= t.from && from <= t.to);
+    return (
+      <section key={from}>
+        <h2 style={{ fontFamily: "serif", fontSize: isTa ? 19 : 18, fontWeight: 700, color: T.indigoDark, margin: "0 4px 14px" }}>
+          {test ? `${c.test(test.number)} · ` : ""}{c.range(from, to)}
+        </h2>
+        {questions.slice(from - 1, to).map((q, n) => (
+          <SolvedQuestionCard key={q.id} q={q} num={from + n} lang={lang} />
+        ))}
+        {test?.to === to && (
+          <Link href={packPracticeHref(PACK, test)} style={{ display: "block", textAlign: "center", padding: 14, borderRadius: 12, background: "linear-gradient(135deg, #F59E0B, #EA7317)", color: "white", fontSize: 15, fontWeight: 800, textDecoration: "none" }}>
+            {c.start}: {c.test(test.number)} →
+          </Link>
+        )}
+      </section>
+    );
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -128,19 +152,9 @@ export default async function TVKGroup1MathsPage() {
           <p style={{ fontSize: isTa ? 14 : 13, color: T.textSec, lineHeight: 1.6, margin: 0 }}>{c.introBody}</p>
         </section>
 
-        {tests.map((t) => (
-          <section key={t.number}>
-            <h2 style={{ fontFamily: "serif", fontSize: isTa ? 19 : 18, fontWeight: 700, color: T.indigoDark, margin: "28px 4px 14px" }}>
-              {c.test(t.number)} · {c.range(t.from, t.to)}
-            </h2>
-            {questions.slice(t.offset, t.offset + t.limit).map((q, i) => (
-              <SolvedQuestionCard key={q.id} q={q} num={t.from + i} lang={lang} />
-            ))}
-            <Link href={packPracticeHref(PACK, t)} style={{ display: "block", textAlign: "center", padding: 14, borderRadius: 12, background: T.indigo, color: "white", fontSize: 15, fontWeight: 700, textDecoration: "none", boxShadow: shadow.indigo }}>
-              {c.start}: {c.test(t.number)} →
-            </Link>
-          </section>
-        ))}
+        <div style={{ marginTop: 28 }}>
+          <QuestionPager id="tvk-group1-maths" pages={pages} pageSize={PAGE_SIZE} lang={lang} />
+        </div>
 
         <div style={{ ...card, padding: 18, marginTop: 28, marginBottom: 24 }}>
           <h3 style={{ fontFamily: "serif", fontSize: isTa ? 16 : 15, fontWeight: 700, color: T.indigoDark, margin: "0 0 4px" }}>{c.relatedHeading}</h3>
