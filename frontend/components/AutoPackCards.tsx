@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { T, shadow } from "@/lib/tokens";
-import { fetchReadingPacks, type ReadingPack } from "@/lib/supabase";
+import type { ReadingPack } from "@/lib/supabase";
 import { OWN_READING_PAGE } from "@/lib/packTests";
 
 const SHOWN = 5;
@@ -22,8 +22,8 @@ function PackCard({ pack, lang }: { pack: ReadingPack; lang: "en" | "ta" }) {
 }
 
 /** Study hub: a card for every pack on the shared page. The newest show; older ones fold away but stay linked. */
-export default async function AutoPackCards({ lang }: { lang: "en" | "ta" }) {
-  const packs = (await fetchReadingPacks().catch(() => [])).filter((p) => !OWN_READING_PAGE[p.id]);
+export default function AutoPackCards({ packs: all, lang }: { packs: ReadingPack[]; lang: "en" | "ta" }) {
+  const packs = all.filter((p) => !OWN_READING_PAGE[p.id]);
   const older = packs.slice(SHOWN);
   return (
     <>

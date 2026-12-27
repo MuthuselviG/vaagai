@@ -69,8 +69,9 @@ describe("Shared pack page", () => {
 
   it("links every new pack from the study hub and the newest from home", async () => {
     const packs = Array.from({ length: 8 }, (_, i) => pack(`Set ${i}`, 20));
-    fetchPacks.mockResolvedValue([...packs, pack("Group 1", 150, { id: TVK_GROUP1_MATHS_PACK_ID, path: TVK_GROUP1_MATHS_PATH })]);
-    const { container, unmount } = render(await AutoPackCards({ lang: "en" }));
+    const all = [...packs, pack("Group 1", 150, { id: TVK_GROUP1_MATHS_PACK_ID, path: TVK_GROUP1_MATHS_PATH })];
+    fetchPacks.mockResolvedValue(all);
+    const { container, unmount } = render(<AutoPackCards packs={all} lang="en" />);
     expect([...container.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(packs.map((p) => p.path));
     expect(screen.getByText("3 more packs")).toBeInTheDocument();
     unmount();
