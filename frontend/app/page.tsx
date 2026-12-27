@@ -249,7 +249,9 @@ export default async function HomePage() {
         </div>
 
         <BossBattleHero lang={lang} />
-        <NewPackStrip lang={lang} />
+        <Suspense fallback={<div style={{ height: 44, marginBottom: 12 }} />}>
+          <NewPackStrip lang={lang} />
+        </Suspense>
 
         {/* Main CTA */}
         <Link

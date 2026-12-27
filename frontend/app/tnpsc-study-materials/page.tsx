@@ -6,7 +6,8 @@ import { T, shadow } from "../../lib/tokens";
 import HomeLangToggle from "../../components/HomeLangToggle";
 import WhatsAppShareButton from "../../components/WhatsAppShareButton";
 import { BossBattleLink } from "../../components/boss/BossBattleCards";
-import { fetchCAAvailableMonths } from "../../lib/supabase";
+import AutoPackCards from "@/components/AutoPackCards";
+import { fetchCAAvailableMonths, fetchReadingPacks } from "../../lib/supabase";
 
 export const metadata: Metadata = {
   title: "TNPSC Study Materials 2026 | Free MCQ Practice",
@@ -104,7 +105,10 @@ function formatMonthSlug(slug: string, lang: "en" | "ta"): string {
 export default async function StudyMaterialsPage() {
   const cookieStore = await cookies();
   const lang = (cookieStore.get("mcqpalagu_lang")?.value === "en" ? "en" : "ta") as "en" | "ta";
-  const months = await fetchCAAvailableMonths().catch(() => [] as string[]);
+  const [months, packs] = await Promise.all([
+    fetchCAAvailableMonths().catch(() => [] as string[]),
+    fetchReadingPacks().catch(() => []),
+  ]);
 
   const c = COPY[lang];
 
@@ -213,6 +217,7 @@ export default async function StudyMaterialsPage() {
 
       <div style={{ padding: "20px 16px 0" }}>
         <h2 style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, margin: "0 0 12px 0" }}>{c.tvkHeading}</h2>
+        <AutoPackCards packs={packs} lang={lang} />
         <Link href={TVK_GROUP1_MATHS_PATH} style={{
           display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
           padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,

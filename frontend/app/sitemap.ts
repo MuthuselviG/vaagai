@@ -5,7 +5,12 @@ import {
   fetchRohitKalaiClass6HistoryTerm1Units,
   fetchRohitKalaiClass6HistoryTerm2Units,
   fetchVerifiedCreatorSlugs,
+  fetchReadingPacks,
 } from "../lib/supabase";
+import { OWN_READING_PAGE } from "../lib/packTests";
+
+// Rebuilt hourly so a pack added to the database shows up without a deploy.
+export const revalidate = 3600;
 
 const BASE = "https://mcqpalagu.in";
 
@@ -17,6 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const term1Units = await fetchRohitKalaiClass6HistoryTerm1Units().catch(() => []);
   const term2Units = await fetchRohitKalaiClass6HistoryTerm2Units().catch(() => []);
   const creatorSlugs = await fetchVerifiedCreatorSlugs().catch(() => [] as string[]);
+
+  const packPages = (await fetchReadingPacks().catch(() => []))
+    .filter((pack) => !OWN_READING_PAGE[pack.id])
+    .map((pack) => ({ url: `${BASE}${pack.path}`, lastModified: new Date(pack.created_at), changeFrequency: "monthly" as const, priority: 0.7 }));
 
   const yearPages = PYQ_YEARS.flatMap((year) => [
     { url: `${BASE}/mock/${year}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
@@ -111,6 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/tnpsc-study-materials/daily-gk-thoughts/june-2026`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tnpsc-study-materials/er-thangamuthu/niti-aayog`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     ...rohitKalaiUnitPages,
+    ...packPages,
     ...monthPages,
     ...yearPages,
     ...expertPages,

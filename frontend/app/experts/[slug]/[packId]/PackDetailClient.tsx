@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { T, shadow } from "../../../../lib/tokens";
-import { SOLUTIONS_PAGE_BY_PACK_ID, getPackTests, packPracticeHref } from "../../../../lib/packTests";
+import { getPackTests, packPracticeHref } from "../../../../lib/packTests";
 import WhatsAppShareButton from "../../../../components/WhatsAppShareButton";
 
 const ACCENT_GRADIENTS: Record<string, string> = {
@@ -27,6 +27,8 @@ export type PackDetailData = {
   exams: string[] | null;
   question_count: number;
   is_free: boolean;
+  created_at?: string | null;
+  reading_path?: string | null;
   creator: {
     id: string;
     name: string;
@@ -45,8 +47,8 @@ export default function PackDetailClient({ pack }: { pack: PackDetailData }) {
   const estimatedMins = Math.round((pack.question_count * 30) / 60);
 
   const packRef = { id: pack.id, name: pack.name, creatorName: creator.name };
-  const tests = getPackTests(pack.id, pack.question_count);
-  const solutionsHref = SOLUTIONS_PAGE_BY_PACK_ID[pack.id];
+  const tests = getPackTests(pack.created_at, pack.question_count);
+  const solutionsHref = pack.reading_path;
 
   function handleStart() {
     router.push(packPracticeHref(packRef, { offset: 0, limit: pack.question_count }));

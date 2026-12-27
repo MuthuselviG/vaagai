@@ -134,7 +134,7 @@ export default function PracticePage() {
       setQuestionImages({});
       fetchQuestionsForPack(packId, lang)
         .then(all => {
-          const qs = questionsForTest(packId, all, offset, limit);
+          const qs = questionsForTest(packId, all, { test: searchParams.get("test"), offset, limit });
           setQuestions(qs);
           setLoading(false);
           const ids = qs.map(q => q.id);
