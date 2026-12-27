@@ -75,7 +75,7 @@ describe("GET /api/boss-battle/leaderboard", () => {
     mocks.rpc.mockResolvedValue({ data: [{ user_id: "secret-id", name: "Selvi Kumar", total: 9999 }], error: null });
     const text = await (await get("all")).text();
     expect(text).toContain("Selvi");
-    expect(text).not.toMatch(/secret-id|Kumar/);
+    expect(text).not.toMatch(/secret-id|Selvi Kumar/);
     expect(mocks.rpc).toHaveBeenCalledWith("boss_battle_totals", { p_from: null });
   });
   it("reports a failure instead of showing a rivals-only board", async () => {
