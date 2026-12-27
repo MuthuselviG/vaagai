@@ -137,12 +137,12 @@ export default async function StudyMaterialsPage() {
           </span>
         </div>
 
-        {months.map((month) => {
+        {months.map((month, index) => {
           const label = formatMonthSlug(month, lang);
           const enHref = `/tnpsc-study-materials/current-affairs/${month}`;
           const taHref = `/tnpsc-study-materials/current-affairs/${month}-tamil`;
-          return (
-            <div key={month} style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16, overflow: "hidden", marginBottom: 12, boxShadow: shadow.sm }}>
+          const card = (
+            <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16, overflow: "hidden", marginBottom: 12, boxShadow: shadow.sm }}>
               <div style={{ background: `linear-gradient(135deg, ${T.indigo} 0%, ${T.indigoDark} 100%)`, padding: "14px 16px 12px" }}>
                 <span style={{ fontFamily: "serif", fontSize: 20, fontWeight: 800, color: "white", display: "block", marginBottom: 2 }}>{label}</span>
                 <span style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>
@@ -182,6 +182,17 @@ export default async function StudyMaterialsPage() {
                 </div>
               </div>
             </div>
+          );
+          // fetchCAAvailableMonths returns newest first: only that month starts open.
+          if (index === 0) return <div key={month}>{card}</div>;
+          return (
+            <details key={month}>
+              <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 12, padding: "12px 16px", marginBottom: 12, boxShadow: shadow.sm, cursor: "pointer", listStyle: "none" }}>
+                <span style={{ fontFamily: "serif", fontSize: 16, fontWeight: 700, color: T.text }}>{label}</span>
+                <span aria-hidden="true" style={{ color: T.indigo, fontSize: 14 }}>▾</span>
+              </summary>
+              {card}
+            </details>
           );
         })}
       </div>
