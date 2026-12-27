@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CreatorProfileClient, { type CreatorData, type PackData } from "./CreatorProfileClient";
 import { READING_ONLY_PACK_IDS, buildStudyGuides } from "@/lib/supabase";
-import { SOLUTIONS_PAGE_BY_PACK_ID } from "@/lib/packTests";
+import { readingPagePath } from "@/lib/packTests";
 
 export const dynamic = "force-dynamic";
 
@@ -62,7 +62,7 @@ export default async function CreatorProfilePage({ params }: { params: Promise<{
 
   const { data: packs } = await supabase
     .from("packs")
-    .select("id, name, description, subject, exams, question_count, is_free")
+    .select("id, name, description, subject, exams, question_count, is_free, created_at, is_private")
     .eq("creator_id", creator.id)
     .eq("is_published", true)
     .not("id", "in", `(${READING_ONLY_PACK_IDS.join(",")})`)
@@ -75,9 +75,14 @@ export default async function CreatorProfilePage({ params }: { params: Promise<{
     .eq("is_published", true)
     .in("id", READING_ONLY_PACK_IDS);
 
+  const readingPages: Record<string, string> = { ...READING_PAGE_BY_PACK_ID };
+  for (const pack of creator.verified ? packs ?? [] : []) {
+    const path = readingPagePath(pack, slug);
+    if (path) readingPages[pack.id] = path;
+  }
   const studyGuides = buildStudyGuides(
     [...(packs ?? []), ...(readingPacks ?? [])],
-    { ...READING_PAGE_BY_PACK_ID, ...SOLUTIONS_PAGE_BY_PACK_ID }
+    readingPages
   );
 
   const jsonLd = {

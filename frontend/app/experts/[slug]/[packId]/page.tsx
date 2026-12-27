@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import PackDetailClient, { type PackDetailData } from "./PackDetailClient";
 import { slugify } from "../../../../lib/slugify";
 import { READING_ONLY_PACK_IDS } from "../../../../lib/supabase";
+import { readingPagePath } from "../../../../lib/packTests";
 
 function makeSupabase() {
   return createClient(
@@ -25,7 +26,7 @@ const findPack = cache(async function findPack(creatorSlug: string, packNameSlug
 
   const { data: packs } = await supabase
     .from("packs")
-    .select("id, name, description, subject, exams, question_count, is_free")
+    .select("id, name, description, subject, exams, question_count, is_free, created_at, is_private")
     .eq("creator_id", creator.id)
     .eq("is_published", true)
     .not("id", "in", `(${READING_ONLY_PACK_IDS.join(",")})`);
@@ -77,6 +78,8 @@ export default async function PackDetailPage({
     exams: data.exams,
     question_count: data.question_count,
     is_free: data.is_free,
+    created_at: data.created_at,
+    reading_path: data.creator.verified ? readingPagePath(data, data.creator.slug) : null,
     creator: data.creator as PackDetailData["creator"],
   };
 

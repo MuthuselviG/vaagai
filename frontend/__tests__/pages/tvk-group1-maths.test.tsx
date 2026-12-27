@@ -3,13 +3,13 @@ import path from "path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { fetchSolved, cookie } = vi.hoisted(() => ({ fetchSolved: vi.fn(), cookie: { value: "en" } }));
+const { fetchSolved, fetchPacks, cookie } = vi.hoisted(() => ({ fetchSolved: vi.fn(), fetchPacks: vi.fn(), cookie: { value: "en" } }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => cookie }) }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), back: vi.fn(), refresh: vi.fn() }),
   notFound: () => { throw new Error("NOT_FOUND"); },
 }));
-vi.mock("@/lib/supabase", () => ({ fetchSolvedPackQuestions: fetchSolved }));
+vi.mock("@/lib/supabase", () => ({ fetchSolvedPackQuestions: fetchSolved, fetchReadingPacks: fetchPacks }));
 vi.mock("@/components/HomeLangToggle", () => ({ default: () => null }));
 vi.mock("@/components/WhatsAppShareButton", () => ({ default: () => null }));
 
@@ -46,8 +46,9 @@ describe("Group 1 maths reading page", () => {
     expect(fetchSolved).toHaveBeenCalledWith(TVK_GROUP1_MATHS_PACK_ID, "ta");
   });
 
-  it("is linked from home, the study hub and the sitemap, with its own canonical", () => {
-    render(<NewPackStrip lang="en" />);
+  it("is linked from home, the study hub and the sitemap, with its own canonical", async () => {
+    fetchPacks.mockResolvedValue([{ name: "Group 1 Maths PYQ", question_count: 150, path: TVK_GROUP1_MATHS_PATH }]);
+    render(await NewPackStrip({ lang: "en" }));
     expect(screen.getByRole("link")).toHaveAttribute("href", TVK_GROUP1_MATHS_PATH);
     expect(read("app/page.tsx")).toContain("<NewPackStrip");
     expect(read("app/tnpsc-study-materials/page.tsx")).toContain("href={TVK_GROUP1_MATHS_PATH}");
@@ -107,7 +108,7 @@ describe("Paging through the questions", () => {
 
 describe("Pack page", () => {
   const pack = {
-    id: TVK_GROUP1_MATHS_PACK_ID, name: "Group 1 Maths PYQ", description: null, subject: "Aptitude", exams: ["group1"], question_count: 150, is_free: true,
+    id: TVK_GROUP1_MATHS_PACK_ID, name: "Group 1 Maths PYQ", description: null, subject: "Aptitude", exams: ["group1"], question_count: 150, is_free: true, created_at: "2026-12-27T10:45:14Z", reading_path: TVK_GROUP1_MATHS_PATH,
     creator: { id: "c", name: "Er Thangamuthu (TVK)", slug: "er-thangamuthu-tvk", type: "individual", verified: true, accent_color: "indigo" },
   };
 
@@ -120,7 +121,7 @@ describe("Pack page", () => {
   });
 
   it("keeps the single start button for other packs", () => {
-    render(<PackDetailClient pack={{ ...pack, id: "other", question_count: 90 }} />);
+    render(<PackDetailClient pack={{ ...pack, id: "other", question_count: 90, created_at: "2026-06-20T00:00:00Z", reading_path: null }} />);
     expect(screen.getByText("Start Pack →")).toBeInTheDocument();
     expect(screen.queryByText(/Start Test/)).toBeNull();
   });

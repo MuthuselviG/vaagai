@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { slugify } from "./slugify";
+import { AUTO_PAGE_FROM, MIN_READING_QUESTIONS, readingPagePath } from "./packTests";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -225,6 +226,38 @@ export async function fetchSolvedPackQuestions(packId: string, lang: "en" | "ta"
     .order("pack_order", { ascending: true });
   if (error) throw error;
   return ((data as Question[]) ?? []).filter(hasOptionList);
+}
+
+export type ReadingPack = {
+  id: string;
+  name: string;
+  description: string | null;
+  subject: string | null;
+  exams: string[] | null;
+  question_count: number;
+  created_at: string;
+  path: string;
+  creator: { name: string; slug: string };
+};
+
+/** Public packs of verified creators that have a reading page, newest first. */
+export async function fetchReadingPacks(limit = 1000): Promise<ReadingPack[]> {
+  const { data, error } = await supabase
+    .from("packs")
+    .select("id, name, description, subject, exams, question_count, created_at, is_private, creators!inner(name, slug, verified)")
+    .eq("is_published", true)
+    .eq("is_private", false)
+    .eq("creators.verified", true)
+    .gte("created_at", AUTO_PAGE_FROM)
+    .gte("question_count", MIN_READING_QUESTIONS)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return ((data ?? []) as any[]).flatMap(({ creators, is_private, ...pack }) => {
+    const c = Array.isArray(creators) ? creators[0] : creators;
+    const path = c && !READING_ONLY_PACK_IDS.includes(pack.id) ? readingPagePath({ ...pack, is_private }, c.slug) : null;
+    return path ? [{ ...pack, path, creator: { name: c.name, slug: c.slug } }] : [];
+  });
 }
 
 export async function fetchQuestionsForCADaily(date: string, lang: "en" | "ta"): Promise<Question[]> {

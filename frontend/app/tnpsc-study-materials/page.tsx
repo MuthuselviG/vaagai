@@ -6,6 +6,7 @@ import { T, shadow } from "../../lib/tokens";
 import HomeLangToggle from "../../components/HomeLangToggle";
 import WhatsAppShareButton from "../../components/WhatsAppShareButton";
 import { BossBattleLink } from "../../components/boss/BossBattleCards";
+import AutoPackCards from "@/components/AutoPackCards";
 import { fetchCAAvailableMonths } from "../../lib/supabase";
 
 export const metadata: Metadata = {
@@ -213,6 +214,7 @@ export default async function StudyMaterialsPage() {
 
       <div style={{ padding: "20px 16px 0" }}>
         <h2 style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, margin: "0 0 12px 0" }}>{c.tvkHeading}</h2>
+        <AutoPackCards lang={lang} />
         <Link href={TVK_GROUP1_MATHS_PATH} style={{
           display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
           padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
