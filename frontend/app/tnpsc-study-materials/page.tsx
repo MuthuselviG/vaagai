@@ -1,3 +1,4 @@
+import { TVK_GROUP1_MATHS_PATH } from "@/lib/packTests";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -27,6 +28,9 @@ const COPY = {
     pyqDesc: "9 papers (2012–2025) analyzed — topic-wise question frequency mapped to the 2026 syllabus, with new & rising topics.",
     pyqCta: "View analysis →",
     tvkHeading: "Teacher Shortcuts & Practice Sets",
+    group1Title: "Group 1 Maths PYQ",
+    group1Desc: "150 solved previous year questions by Er. Thangamuthu (TVK) — read them or take 3 tests of 50.",
+    group1Cta: "View & Practice →",
     tvkTitle: "TVK Maths Test 01",
     tvkDesc: "50 solved questions by Er. Thangamuthu — number system, surds, simplification & figure counting.",
     tvkCta: "View & Practice →",
@@ -50,6 +54,9 @@ const COPY = {
     pyqDesc: "9 தாள்கள் (2012–2025) பகுப்பாய்வு — தலைப்பு வாரியான வினா அடர்த்தி, 2026 பாடத்திட்டத்துடன் ஒப்பிடப்பட்டது, புதிய & உயரும் தலைப்புகளுடன்.",
     pyqCta: "பகுப்பாய்வைப் பார்க்க →",
     tvkHeading: "ஆசிரியர் ஷார்ட்கட் & பயிற்சி தொகுப்புகள்",
+    group1Title: "குரூப் 1 கணிதம் PYQ",
+    group1Desc: "Er. தங்கமுத்து (TVK) வழங்கும் 150 முந்தைய ஆண்டு வினாக்கள், விளக்கங்களுடன் — படிக்கலாம் அல்லது 50 வினாக்கள் கொண்ட 3 தேர்வுகளாக எழுதலாம்.",
+    group1Cta: "பார்க்க & பயிற்சி →",
     tvkTitle: "TVK Maths Test 01",
     tvkDesc: "Er. தங்கமுத்து வழங்கும் 50 தீர்வு கேள்விகள் — எண் அமைப்பு, வர்க்கமூலங்கள், எளிமையாக்கல் & உருவ எண்ணிக்கை.",
     tvkCta: "பார்க்க & பயிற்சி →",
@@ -206,6 +213,18 @@ export default async function StudyMaterialsPage() {
 
       <div style={{ padding: "20px 16px 0" }}>
         <h2 style={{ fontFamily: "serif", fontSize: 18, fontWeight: 700, color: T.text, margin: "0 0 12px 0" }}>{c.tvkHeading}</h2>
+        <Link href={TVK_GROUP1_MATHS_PATH} style={{
+          display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
+          padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
+            <span style={{ fontFamily: "serif", fontSize: 15, fontWeight: 700, color: T.text }}>{c.group1Title}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: T.indigo, background: T.indigoLight, border: `1px solid ${T.indigoMid}`, padding: "3px 10px", borderRadius: 20 }}>150 Qs</span>
+          </div>
+          <p style={{ fontSize: 13, color: T.textSec, margin: "0 0 8px", lineHeight: 1.45 }}>{c.group1Desc}</p>
+          <span style={{ fontSize: 13, fontWeight: 700, color: T.indigo }}>{c.group1Cta}</span>
+        </Link>
+
         <Link href="/tnpsc-study-materials/er-thangamuthu/tvk-maths/test-01" style={{
           display: "block", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16,
           padding: "14px 16px", textDecoration: "none", marginBottom: 4, boxShadow: shadow.sm,

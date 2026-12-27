@@ -24,7 +24,7 @@ const ACCENT_MAP: Record<string, string> = {
 };
 
 const EXAM_LABELS: Record<string, string> = {
-  group4: "Group 4", group2: "Group 2", tet: "TET", tnusrb: "TNUSRB",
+  group1: "Group 1", group4: "Group 4", group2: "Group 2", tet: "TET", tnusrb: "TNUSRB",
 };
 
 export type CreatorData = {
