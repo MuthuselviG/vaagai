@@ -9,6 +9,7 @@ import { READING_ONLY_PACK_IDS } from "../lib/supabase";
 import HomeLangToggle from "../components/HomeLangToggle";
 import HomeLoginButton from "../components/HomeLoginButton";
 import { BossBattleHero } from "../components/boss/BossBattleCards";
+import NewPackStrip from "../components/NewPackStrip";
 
 type FeaturedPack = {
   id: string;
@@ -45,7 +46,7 @@ const ACCENT_PILL: Record<string, { bg: string; border: string }> = {
 };
 
 const EXAM_LABELS: Record<string, string> = {
-  group4: "Group 4", group2: "Group 2", tet: "TET", tnusrb: "TNUSRB",
+  group1: "Group 1", group4: "Group 4", group2: "Group 2", tet: "TET", tnusrb: "TNUSRB",
 };
 
 function TelegramIcon() {
@@ -248,6 +249,7 @@ export default async function HomePage() {
         </div>
 
         <BossBattleHero lang={lang} />
+        <NewPackStrip lang={lang} />
 
         {/* Main CTA */}
         <Link

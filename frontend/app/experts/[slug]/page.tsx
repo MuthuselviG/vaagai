@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CreatorProfileClient, { type CreatorData, type PackData } from "./CreatorProfileClient";
 import { READING_ONLY_PACK_IDS, buildStudyGuides } from "@/lib/supabase";
+import { SOLUTIONS_PAGE_BY_PACK_ID } from "@/lib/packTests";
 
 export const dynamic = "force-dynamic";
 
@@ -74,7 +75,10 @@ export default async function CreatorProfilePage({ params }: { params: Promise<{
     .eq("is_published", true)
     .in("id", READING_ONLY_PACK_IDS);
 
-  const studyGuides = buildStudyGuides(readingPacks ?? [], READING_PAGE_BY_PACK_ID);
+  const studyGuides = buildStudyGuides(
+    [...(packs ?? []), ...(readingPacks ?? [])],
+    { ...READING_PAGE_BY_PACK_ID, ...SOLUTIONS_PAGE_BY_PACK_ID }
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",

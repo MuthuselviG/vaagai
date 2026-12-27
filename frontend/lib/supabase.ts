@@ -214,6 +214,19 @@ export async function fetchQuestionsForPack(packId: string, lang: "en" | "ta" = 
     .map(([, group]) => group.find((r) => r.lang === lang) ?? group[0]);
 }
 
+/** Approved questions of a pack in one language, for pages that show the solutions. */
+export async function fetchSolvedPackQuestions(packId: string, lang: "en" | "ta"): Promise<Question[]> {
+  const { data, error } = await supabase
+    .from("questions")
+    .select("id, question, lang, options, correct_option, explanation, class, subject, chapter, topic, difficulty, source_type, pack_id, pack_order")
+    .eq("pack_id", packId)
+    .eq("lang", lang)
+    .eq("status", "approved")
+    .order("pack_order", { ascending: true });
+  if (error) throw error;
+  return ((data as Question[]) ?? []).filter(hasOptionList);
+}
+
 export async function fetchQuestionsForCADaily(date: string, lang: "en" | "ta"): Promise<Question[]> {
   const { data, error } = await supabase
     .from("current_affairs")

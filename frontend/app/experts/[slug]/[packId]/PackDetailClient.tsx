@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { T, shadow } from "../../../../lib/tokens";
+import { SOLUTIONS_PAGE_BY_PACK_ID, getPackTests, packPracticeHref } from "../../../../lib/packTests";
 import WhatsAppShareButton from "../../../../components/WhatsAppShareButton";
 
 const ACCENT_GRADIENTS: Record<string, string> = {
@@ -14,7 +16,7 @@ const ACCENT_GRADIENTS: Record<string, string> = {
 };
 
 const EXAM_LABELS: Record<string, string> = {
-  group4: "Group 4", group2: "Group 2", tet: "TET", tnusrb: "TNUSRB",
+  group1: "Group 1", group4: "Group 4", group2: "Group 2", tet: "TET", tnusrb: "TNUSRB",
 };
 
 export type PackDetailData = {
@@ -42,8 +44,12 @@ export default function PackDetailClient({ pack }: { pack: PackDetailData }) {
   const initials = creator.name.charAt(0).toUpperCase();
   const estimatedMins = Math.round((pack.question_count * 30) / 60);
 
+  const packRef = { id: pack.id, name: pack.name, creatorName: creator.name };
+  const tests = getPackTests(pack.id, pack.question_count);
+  const solutionsHref = SOLUTIONS_PAGE_BY_PACK_ID[pack.id];
+
   function handleStart() {
-    router.push(`/practice/pack/${encodeURIComponent(pack.id)}?pack_id=${pack.id}&label=${encodeURIComponent(pack.name)}&creator=${encodeURIComponent(creator.name)}&level=1&offset=0&limit=${pack.question_count}`);
+    router.push(packPracticeHref(packRef, { offset: 0, limit: pack.question_count }));
   }
 
   return (
@@ -124,9 +130,21 @@ export default function PackDetailClient({ pack }: { pack: PackDetailData }) {
 
         {/* Start button */}
         <div style={{ padding: "4px 0 48px" }}>
-          <button onClick={handleStart} style={{ width: "100%", background: `linear-gradient(135deg, ${T.indigo}, #5062B8)`, border: "none", borderRadius: 16, padding: "17px", color: "#fff", fontSize: 16, fontWeight: 700, cursor: "pointer", boxShadow: shadow.indigo, fontFamily: "inherit" }}>
-            Start Pack →
-          </button>
+          {tests.length > 0 ? tests.map((t) => (
+            <Link key={t.number} href={packPracticeHref(packRef, t)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10, background: `linear-gradient(135deg, ${T.indigo}, #5062B8)`, borderRadius: 16, padding: "15px 18px", color: "#fff", fontSize: 16, fontWeight: 700, textDecoration: "none", boxShadow: shadow.indigo }}>
+              <span>Start Test {t.number}</span>
+              <span style={{ fontSize: 13, fontWeight: 600 }}>Questions {t.from}–{t.to} →</span>
+            </Link>
+          )) : (
+            <button onClick={handleStart} style={{ width: "100%", background: `linear-gradient(135deg, ${T.indigo}, #5062B8)`, border: "none", borderRadius: 16, padding: "17px", color: "#fff", fontSize: 16, fontWeight: 700, cursor: "pointer", boxShadow: shadow.indigo, fontFamily: "inherit" }}>
+              Start Pack →
+            </button>
+          )}
+          {solutionsHref && (
+            <Link href={solutionsHref} style={{ display: "block", textAlign: "center", border: `1.5px solid ${T.indigo}`, borderRadius: 16, padding: "14px", color: T.indigo, background: T.surface, fontSize: 15, fontWeight: 700, textDecoration: "none" }}>
+              📖 Read all solutions
+            </Link>
+          )}
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { T, shadow } from "../../../../lib/tokens";
 import { fetchQuestionsForLevel, fetchQuestionsForPYQ, fetchQuestionsForPack, fetchQuestionsForCADaily, fetchQuestionsForCAMonthly, supabase, type Question } from "../../../../lib/supabase";
+import { questionsForTest } from "../../../../lib/packTests";
 import { startSession, recordResponse, completeSession } from "../../../../lib/session";
 import QuestionText from "./../../../../components/QuestionText";
 import QuestionImage from "./../../../../components/QuestionImage";
@@ -132,7 +133,8 @@ export default function PracticePage() {
     } else if (isPack && packId) {
       setQuestionImages({});
       fetchQuestionsForPack(packId, lang)
-        .then(qs => {
+        .then(all => {
+          const qs = questionsForTest(packId, all, offset, limit);
           setQuestions(qs);
           setLoading(false);
           const ids = qs.map(q => q.id);
