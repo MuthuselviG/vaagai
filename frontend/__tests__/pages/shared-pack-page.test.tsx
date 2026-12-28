@@ -67,13 +67,13 @@ describe("Shared pack page", () => {
     for (const p of [open("nope"), open("test-02", "someone"), open("group-1"), open("%E0%A4")]) await expect(Page(p)).rejects.toThrow("NOT_FOUND");
   });
 
-  it("links every new pack from the study hub and the newest from home", async () => {
+  it("shows every new pack on the study hub, unfolded, and the newest on home", async () => {
     const packs = Array.from({ length: 8 }, (_, i) => pack(`Set ${i}`, 20));
     const all = [...packs, pack("Group 1", 150, { id: TVK_GROUP1_MATHS_PACK_ID, path: TVK_GROUP1_MATHS_PATH })];
     fetchPacks.mockResolvedValue(all);
     const { container, unmount } = render(<AutoPackCards packs={all} lang="en" />);
     expect([...container.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(packs.map((p) => p.path));
-    expect(screen.getByText("3 more packs")).toBeInTheDocument();
+    expect(container.querySelector("details")).toBeNull();
     unmount();
     render((await NewPackStrip({ lang: "en" }))!);
     expect(screen.getByRole("link")).toHaveAttribute("href", packs[0].path);
