@@ -131,7 +131,7 @@ export default function PackDetailClient({ pack }: { pack: PackDetailData }) {
         </div>
 
         {/* Start button */}
-        <div style={{ padding: "4px 0 48px" }}>
+        <div style={{ padding: "4px 0 100px" }}>
           {tests.length > 0 ? tests.map((t) => (
             <Link key={t.number} href={packPracticeHref(packRef, t)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10, background: `linear-gradient(135deg, ${T.indigo}, #5062B8)`, borderRadius: 16, padding: "15px 18px", color: "#fff", fontSize: 16, fontWeight: 700, textDecoration: "none", boxShadow: shadow.indigo }}>
               <span>Start Test {t.number}</span>
